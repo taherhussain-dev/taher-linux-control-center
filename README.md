@@ -6,21 +6,6 @@ Built with **Python 3.12**, **GTK 4**, **Libadwaita 1.5**, and **SQLite3**, adhe
 
 ---
 
-## 🖥️ Target System Profile
-
-Inspected and calibrated specifically for your hardware:
-* **Device Model:** Dell Latitude 7310 (Notebook)
-* **Operating System:** Zorin OS 18.1 (based on Ubuntu 24.04 LTS "noble")
-* **Display Server:** Wayland native
-* **Linux Kernel:** `7.0.0-43-generic` (x86_64)
-* **Processor (CPU):** Intel(R) Core(TM) i5-10310U @ 1.70 GHz (4 Cores / 8 Threads, up to 4.4 GHz)
-* **Memory (RAM):** 8 GB LPDDR4 (7.4 GiB usable, lightweight footprint < 45 MB RAM)
-* **Storage:** 256 GB NVMe SSD (`nvme0n1`)
-* **Battery:** `DELL HRGYV99` (BYD Li-ion, 6370 mAh design capacity)
-* **Network:** Intel Wi-Fi 6 (`wlo1`) + Loopback
-
----
-
 ## 🚀 The Eight Integrated Utilities
 
 ### 1. 📊 System Monitor
