@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Taher Linux Control Center
+GenericName=System Utilities Suite
+Comment=Modern Personal Linux Utilities Suite tailored for Zorin OS
+Exec=/usr/bin/python3 /home/taher/.gemini/antigravity/scratch/taher-linux-control-center/main.py
+Icon=/home/taher/.gemini/antigravity/scratch/taher-linux-control-center/assets/icon.svg
+Terminal=false
+Categories=System;Utility;Monitor;Settings;
+StartupNotify=true
+StartupWMClass=com.taher.linux.control_center
+Keywords=System;Monitor;Battery;Storage;Maintenance;Backup;Clipboard;Launcher;Network;
