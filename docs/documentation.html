@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Apex Linux Control Center - Complete System Documentation</title>
+<style>
+  body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #1e293b; padding: 40px; }
+  h1 { color: #0284c7; border-bottom: 2px solid #0284c7; padding-bottom: 8px; font-size: 26pt; }
+  h2 { color: #0f172a; margin-top: 24pt; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; font-size: 18pt; }
+  h3 { color: #334155; font-size: 14pt; margin-top: 16pt; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+  th { background-color: #f1f5f9; color: #0f172a; }
+  code { background-color: #f1f5f9; padding: 2px 6px; font-family: Consolas, monospace; border-radius: 4px; font-size: 9.5pt; }
+  pre { background-color: #0f172a; color: #38bdf8; padding: 12px; border-radius: 6px; font-family: Consolas, monospace; font-size: 9.5pt; }
+  .box { background: #f8fafc; border-left: 4px solid #0284c7; padding: 12px 16px; margin: 16px 0; }
+</style>
+</head>
+<body>
+
+<h1>Apex Linux Control Center</h1>
+<p><b>Official Architecture, Database, Frontend & Deployment Documentation</b></p>
+<p><i>Project Version: 1.2 • Author: Taher Hussain • Date: November 2026</i></p>
+
+<div class="box">
+<b>Executive Summary:</b> Apex Linux Control Center is a modular, workstation-grade Linux utility suite designed to monitor hardware utilization, manage system cleaning routines, record clipboard history, and automate data backups. It provides both a native desktop GUI and an interactive web preview optimized for Vercel deployment.
+</div>
+
+<h2>1. System Architecture & Directory Organization</h2>
+<p>The project directory has been systematically organized into logical layers separation:</p>
+<ul>
+  <li><code>assets/</code>: Brand logos, vector SVG icons, and desktop visual assets.</li>
+  <li><code>control_center/services/</code>: Core background logic (SQLite integrations, system monitors, system cleaners, storage scanners, and battery health analyzers).</li>
+  <li><code>control_center/ui/</code>: Native desktop interface built with GTK 4 and Libadwaita.</li>
+  <li><code>web/</code>: Client-side interactive web preview written with pure HTML, modern CSS, and JavaScript for deployment on Vercel.</li>
+  <li><code>docs/</code>: Architecture manuals and Word documentation files.</li>
+  <li><code>install.sh</code>: One-line universal installer script.</li>
+  <li><code>main.py</code>: Application entry point with CLI diagnostics fallback.</li>
+</ul>
+
+<h2>2. Database Specifications (Zero-Config SQLite)</h2>
+<p>Apex uses zero-configuration, embedded SQLite databases stored in the user's XDG data directory (<code>~/.local/share/apex-control-center/</code>). There is no external server dependency.</p>
+
+<h3>Database 1: <code>clipboard.db</code></h3>
+<table>
+  <tr><th>Table</th><th>Column</th><th>Type</th><th>Description</th></tr>
+  <tr><td>clipboard_history</td><td>id</td><td>INTEGER PRIMARY KEY</td><td>Auto-incrementing unique identifier</td></tr>
+  <tr><td>clipboard_history</td><td>content</td><td>TEXT</td><td>Captured clipboard text</td></tr>
+  <tr><td>clipboard_history</td><td>content_hash</td><td>TEXT UNIQUE</td><td>MD5/SHA hash preventing duplicate spam</td></tr>
+  <tr><td>clipboard_history</td><td>timestamp</td><td>REAL</td><td>Unix epoch time when snippet was recorded</td></tr>
+  <tr><td>clipboard_history</td><td>is_pinned</td><td>INTEGER</td><td>1 for pinned favorites, 0 for regular clips</td></tr>
+</table>
+
+<h3>Database 2: <code>backups.db</code></h3>
+<table>
+  <tr><th>Table</th><th>Column</th><th>Type</th><th>Description</th></tr>
+  <tr><td>backups</td><td>id</td><td>INTEGER PRIMARY KEY</td><td>Unique backup job ID</td></tr>
+  <tr><td>backups</td><td>timestamp</td><td>TEXT</td><td>ISO-8601 creation timestamp</td></tr>
+  <tr><td>backups</td><td>archive_path</td><td>TEXT</td><td>Absolute path to compressed .tar.gz archive</td></tr>
+  <tr><td>backups</td><td>size_bytes</td><td>INTEGER</td><td>Exact byte size of the backup file</td></tr>
+  <tr><td>backups</td><td>checksum_sha256</td><td>TEXT</td><td>Cryptographic SHA-256 integrity hash</td></tr>
+  <tr><td>backups</td><td>sources_json</td><td>TEXT</td><td>JSON array of paths included in the backup</td></tr>
+</table>
+
+<h2>3. Vercel Web Frontend Preview</h2>
+<p>To let prospective users test Apex before installing system dependencies, a frontend demo is located in <code>web/</code>:</p>
+<ul>
+  <li><b>Tech Stack:</b> Semantic HTML5, modern CSS3 variables with glassmorphism, and vanilla JavaScript (ES6+).</li>
+  <li><b>Zero Build Overhead:</b> No complex Node.js build pipeline or bundle step required. Serves directly with zero latency.</li>
+  <li><b>Live Interactive Simulation:</b> Features live CPU/RAM metric fluctuation, system cleaner execution log, dynamic clipboard addition, and storage views.</li>
+  <li><b>Vercel Compatibility:</b> Configured via <code>vercel.json</code> with clean routing rules. Deploys with a single <code>vercel --prod</code> invocation.</li>
+</ul>
+
+<h2>4. Installation & Terminal Commands</h2>
+<p>The application can be installed on any modern Linux system using a single terminal command:</p>
+<pre>curl -fsSL https://raw.githubusercontent.com/taherhussain221-sketch/taher-linux-control-center/main/install.sh | bash</pre>
+
+<p><b>Launching the App:</b></p>
+<pre>apex-center</pre>
+
+<h2>5. Summary of Included Utilities</h2>
+<table>
+  <tr><th>Module</th><th>Underlying Technology</th><th>Operational Role</th></tr>
+  <tr><td>System Monitor</td><td>Linux <code>/proc</code> filesystem</td><td>Live multi-core CPU and memory load tracking</td></tr>
+  <tr><td>System Cleaner</td><td>APT / Pacman / journalctl</td><td>Frees cached packages and rotates logs</td></tr>
+  <tr><td>Storage Analyzer</td><td>Linux <code>statvfs</code> & directory traversal</td><td>Identifies directory usage hogs</td></tr>
+  <tr><td>Clipboard Manager</td><td>GDK Clipboard & SQLite</td><td>Persistent search and snippet restoration</td></tr>
+  <tr><td>Backup Vault</td><td>Python <code>tarfile</code> & <code>hashlib</code></td><td>Integrity-checked compressed backups</td></tr>
+  <tr><td>Network Monitor</td><td>Linux <code>/proc/net/dev</code></td><td>Bandwidth throughput and interface status</td></tr>
+  <tr><td>Battery Health</td><td>Linux <code>/sys/class/power_supply</code></td><td>Battery cycle count, wear level, and profiles</td></tr>
+</table>
+
+</body>
+</html>

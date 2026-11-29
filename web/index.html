@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Control Center — Modern Linux System Suite</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <a href="#" class="brand">
+      <img src="assets/icon.svg" alt="Apex Logo">
+      <div class="brand-text">
+        <h1>Apex Control Center</h1>
+      </div>
+      <span class="badge">v1.2 Live Preview</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#installation">Installation</a>
+      <a href="https://github.com/taherhussain221-sketch/taher-linux-control-center" target="_blank" class="btn-primary">GitHub Repository</a>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <h2>The Native Control Center for Linux Workstations</h2>
+    <p>Monitor resources, manage backups, analyze storage, and clean system bloat — fast, lightweight, and local-first.</p>
+    
+    <div class="install-pill" id="installation">
+      <span style="color: #64748b;">$</span>
+      <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/taherhussain221-sketch/taher-linux-control-center/main/install.sh | bash</code>
+      <button class="copy-btn" onclick="copyInstallCode()">Copy</button>
+    </div>
+  </header>
+
+  <!-- Interactive Desktop Preview -->
+  <main class="preview-container">
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <span class="sidebar-title">Utilities</span>
+      <button class="nav-item active" data-target="dashboard" onclick="switchTab('dashboard')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        System Monitor
+      </button>
+      <button class="nav-item" data-target="maintenance" onclick="switchTab('maintenance')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        System Cleaner
+      </button>
+      <button class="nav-item" data-target="storage" onclick="switchTab('storage')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1.5 3 3.5 3h9c2 0 3.5-1 3.5-3V7c0-2-1.5-3-3.5-3h-9C5.5 4 4 5 4 7zm0 5h16"/></svg>
+        Disk Analyzer
+      </button>
+      <button class="nav-item" data-target="clipboard" onclick="switchTab('clipboard')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        Clipboard History
+      </button>
+      <button class="nav-item" data-target="backup" onclick="switchTab('backup')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+        Backup Manager
+      </button>
+    </aside>
+
+    <!-- Dynamic Content Area -->
+    <section class="app-content">
+      
+      <!-- Panel 1: System Monitor -->
+      <div id="dashboard" class="view-panel active">
+        <div class="view-header">
+          <h3>Workstation Health</h3>
+          <p>Real-time CPU cores, memory utilization, and network socket activity.</p>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="title">CPU Load</span>
+            <div class="value" id="cpu-val">24%</div>
+            <div class="progress-bar"><div class="progress-fill" id="cpu-bar" style="width: 24%;"></div></div>
+          </div>
+          <div class="metric-card">
+            <span class="title">Memory Usage</span>
+            <div class="value" id="ram-val">5.2 GB</div>
+            <div class="progress-bar"><div class="progress-fill" id="ram-bar" style="width: 33%; background: #818cf8;"></div></div>
+          </div>
+          <div class="metric-card">
+            <span class="title">Storage Free</span>
+            <div class="value">342 GB</div>
+            <div class="progress-bar"><div class="progress-fill" style="width: 65%; background: #34d399;"></div></div>
+          </div>
+        </div>
+
+        <div class="action-list">
+          <div class="action-row">
+            <div class="info">
+              <h4>System Kernel</h4>
+              <p>Linux 6.8.0-generic • Architecture: x86_64</p>
+            </div>
+            <span class="badge" style="background: rgba(52, 211, 153, 0.1); color: #34d399; border-color: rgba(52, 211, 153, 0.3);">Healthy</span>
+          </div>
+          <div class="action-row">
+            <div class="info">
+              <h4>Active Network Interface</h4>
+              <p>wlan0 (192.168.1.104) • Latency: 12ms</p>
+            </div>
+            <span class="badge" style="background: rgba(56, 189, 248, 0.1); color: #38bdf8;">Online</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Maintenance -->
+      <div id="maintenance" class="view-panel">
+        <div class="view-header">
+          <h3>System Cleanup & Maintenance</h3>
+          <p>Safely purge APT packages, thumbnails, and old cache logs.</p>
+        </div>
+
+        <div class="action-list">
+          <div class="action-row">
+            <div class="info">
+              <h4>Clean Package Cache (APT / Pacman)</h4>
+              <p>Removes outdated .deb / archive packages from /var/cache.</p>
+            </div>
+            <button class="btn-secondary" onclick="triggerCleanAction('apt-clean')">Run Clean</button>
+          </div>
+          <div class="action-row">
+            <div class="info">
+              <h4>Clear User Thumbnails</h4>
+              <p>Frees disk inodes from ~/.cache/thumbnails.</p>
+            </div>
+            <button class="btn-secondary" onclick="triggerCleanAction('thumbnail-purge')">Purge</button>
+          </div>
+          <div class="action-row">
+            <div class="info">
+              <h4>Vacuum System Journal Logs</h4>
+              <p>Rotates and trims systemd journal logs to retain at most 100MB.</p>
+            </div>
+            <button class="btn-secondary" onclick="triggerCleanAction('journalctl-vacuum')">Vacuum</button>
+          </div>
+        </div>
+
+        <div class="terminal-window" id="maintenance-log">
+          $ apex-cleaner ready. Click any action above to test simulation.
+        </div>
+      </div>
+
+      <!-- Panel 3: Storage -->
+      <div id="storage" class="view-panel">
+        <div class="view-header">
+          <h3>Storage & Inode Distribution</h3>
+          <p>Scan directory footprints across root and user home mounts.</p>
+        </div>
+        <div class="action-list">
+          <div class="action-row">
+            <div class="info">
+              <h4>/home/user/Downloads</h4>
+              <p>1,240 items • Last modified 2 hours ago</p>
+            </div>
+            <span class="value" style="font-size: 1rem; color: #f87171;">18.4 GB</span>
+          </div>
+          <div class="action-row">
+            <div class="info">
+              <h4>/var/log</h4>
+              <p>Archived system logs and rotation history</p>
+            </div>
+            <span class="value" style="font-size: 1rem; color: #fbbf24;">4.1 GB</span>
+          </div>
+          <div class="action-row">
+            <div class="info">
+              <h4>/home/user/.local/share/containers</h4>
+              <p>Podman & Docker overlay images</p>
+            </div>
+            <span class="value" style="font-size: 1rem; color: #38bdf8;">12.8 GB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Clipboard -->
+      <div id="clipboard" class="view-panel">
+        <div class="view-header">
+          <h3>Clipboard History (Encrypted SQLite)</h3>
+          <p>Local SQLite database storage with instant search and restore.</p>
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 1.5rem;">
+          <input type="text" id="clip-input" placeholder="Enter text snippet..." style="flex:1; background: #090d16; border: 1px solid var(--border-color); color: #fff; padding: 10px 14px; border-radius: var(--radius-sm);">
+          <button class="btn-primary" onclick="addMockClipboard()">Add Snippet</button>
+        </div>
+        <div class="action-list" id="clipboard-list">
+          <div class="action-row">
+            <div class="info">
+              <h4>git commit -m "Organize repo and release preview"</h4>
+              <p>Stored in local SQLite database • 10 minutes ago</p>
+            </div>
+            <button class="btn-secondary" onclick="this.parentElement.remove()">Delete</button>
+          </div>
+          <div class="action-row">
+            <div class="info">
+              <h4>ssh admin@192.168.1.50 -p 2202</h4>
+              <p>Stored in local SQLite database • 1 hour ago</p>
+            </div>
+            <button class="btn-secondary" onclick="this.parentElement.remove()">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 5: Backup -->
+      <div id="backup" class="view-panel">
+        <div class="view-header">
+          <h3>Local Backup Vault</h3>
+          <p>Automated tar.gz archives verified with SHA-256 integrity logs.</p>
+        </div>
+        <div class="action-list">
+          <div class="action-row">
+            <div class="info">
+              <h4>Workspace-Backup-2026-11-28.tar.gz</h4>
+              <p>Size: 142 MB • Integrity: SHA256 verified in backups.db</p>
+            </div>
+            <button class="btn-secondary">Download</button>
+          </div>
+          <div class="action-row">
+            <div class="info">
+              <h4>Configs-Backup-2026-11-20.tar.gz</h4>
+              <p>Size: 12 MB • Integrity: SHA256 verified in backups.db</p>
+            </div>
+            <button class="btn-secondary">Download</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    Apex Linux Control Center • Open Source • Built for modern Linux distributions
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
