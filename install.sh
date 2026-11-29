@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
-# Apex Linux Control Center Installer
+# Taher Linux Control Center Installer
 # Supports Debian/Ubuntu, Fedora, Arch Linux
 
 set -e
 
-REPO_URL="https://github.com/taherhussain221-sketch/taher-linux-control-center.git"
-INSTALL_DIR="$HOME/.local/share/apex-control-center"
+REPO_URL="https://github.com/taherhussain-dev/taher-linux-control-center.git"
+INSTALL_DIR="$HOME/.local/share/taher-control-center-app"
 BIN_DIR="$HOME/.local/bin"
 
 echo "=================================================="
-echo "    Installing Apex Linux Control Center          "
+echo "    Installing Taher Linux Control Center         "
 echo "=================================================="
 
-# Check and install git and python3 dependencies if apt is available
 if command -v apt-get >/dev/null 2>&1; then
     echo "[1/4] Ensuring runtime dependencies on Debian/Ubuntu..."
     sudo apt-get update -qq || true
@@ -25,44 +24,41 @@ elif command -v pacman >/dev/null 2>&1; then
     sudo pacman -Sy --noconfirm python python-gobject gtk4 libadwaita git curl || true
 fi
 
-# Clone or update repository
 echo "[2/4] Setting up installation files..."
 mkdir -p "$BIN_DIR"
 if [ -d "$INSTALL_DIR/.git" ]; then
     echo "Updating existing installation..."
     cd "$INSTALL_DIR" && git pull --quiet
 else
-    echo "Cloning Apex repository to $INSTALL_DIR..."
+    echo "Cloning repository to $INSTALL_DIR..."
     rm -rf "$INSTALL_DIR"
     git clone --depth 1 "$REPO_URL" "$INSTALL_DIR"
 fi
 
-# Create launcher executable
 echo "[3/4] Creating terminal launcher command..."
-cat << 'EOF' > "$BIN_DIR/apex-center"
+cat << 'EOF' > "$BIN_DIR/taher-control-center"
 #!/usr/bin/env bash
-APP_DIR="$HOME/.local/share/apex-control-center"
+APP_DIR="$HOME/.local/share/taher-control-center-app"
 if [ -d "$APP_DIR" ]; then
     python3 "$APP_DIR/main.py" "$@"
 else
-    echo "Apex Control Center directory not found at $APP_DIR"
+    echo "Taher Linux Control Center directory not found at $APP_DIR"
     exit 1
 fi
 EOF
-chmod +x "$BIN_DIR/apex-center"
+chmod +x "$BIN_DIR/taher-control-center"
 
-# Desktop shortcut installation
 echo "[4/4] Registering desktop application shortcut..."
 mkdir -p "$HOME/.local/share/applications"
 mkdir -p "$HOME/.local/share/icons/hicolor/scalable/apps"
-cp "$INSTALL_DIR/assets/icon.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/apex-control-center.svg" 2>/dev/null || true
+cp "$INSTALL_DIR/assets/icon.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/taher-control-center.svg" 2>/dev/null || true
 
-cat << EOF > "$HOME/.local/share/applications/apex-control-center.desktop"
+cat << EOF > "$HOME/.local/share/applications/taher-control-center.desktop"
 [Desktop Entry]
-Name=Apex Control Center
-Comment=Native Linux System Utility Suite & Resource Monitor
-Exec=$BIN_DIR/apex-center
-Icon=apex-control-center
+Name=Taher Linux Control Center
+Comment=Personal Linux Utilities Suite & Resource Monitor
+Exec=$BIN_DIR/taher-control-center
+Icon=taher-control-center
 Terminal=false
 Type=Application
 Categories=System;Monitor;Utility;Settings;
@@ -70,13 +66,12 @@ Keywords=Linux;Monitor;Cleanup;Clipboard;Backup;
 StartupNotify=true
 EOF
 
-# Ensure ~/.local/bin is in PATH instructions
 echo ""
 echo "=================================================="
-echo " Apex Control Center installed successfully!       "
+echo " Taher Linux Control Center installed!            "
 echo "=================================================="
-echo "Run from terminal: apex-center"
-echo "Or search for 'Apex Control Center' in your desktop launcher."
+echo "Run from terminal: taher-control-center"
+echo "Or search for 'Taher Linux Control Center' in your app menu."
 if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
     echo "Note: Add $HOME/.local/bin to your PATH if not already present:"
     echo '  echo '\''export PATH="$HOME/.local/bin:$PATH"'\'' >> ~/.bashrc && source ~/.bashrc'

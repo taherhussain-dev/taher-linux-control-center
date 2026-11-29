@@ -9,9 +9,9 @@
 </head>
 <body>
 
-  <!-- The Exact Native GTK4 / Libadwaita Application Window -->
-  <div class="gnome-window">
-    
+  <!-- Native GTK4 / Libadwaita Application Window -->
+  <div class="gnome-window" id="app-window">
+
     <!-- Window Headerbar -->
     <header class="adw-headerbar">
       <div class="window-controls-left">
@@ -26,7 +26,6 @@
       </div>
 
       <div class="window-controls-right">
-        <!-- Global Refresh Button from window.py -->
         <button class="header-btn" title="Refresh current view data" onclick="triggerRefresh()">
           <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
         </button>
@@ -35,11 +34,11 @@
 
     <!-- NavigationSplitView -->
     <div class="adw-split-view">
-      
+
       <!-- Sidebar (NavigationPage: Utilities) -->
       <aside class="adw-sidebar">
         <div class="sidebar-heading">UTILITIES SUITE</div>
-        
+
         <button class="sidebar-row active" onclick="switchView('monitor', 'System Monitor', this)">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
           System Monitor
@@ -55,7 +54,7 @@
           Storage Analyzer
         </button>
 
-        <button class="sidebar-row" onclick="switchView('maint', 'Maintenance Center', this)">
+        <button class="sidebar-row" onclick="switchView('maint', 'System Maintenance', this)">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
           Maintenance Center
         </button>
@@ -88,147 +87,166 @@
 
       <!-- Content Area (ViewStack) -->
       <main class="adw-content">
-        
-        <!-- 1. System Monitor (Exact Match from your Photo) -->
+
+        <!-- 1. System Monitor -->
         <div id="view-monitor" class="content-pane active">
-          
-          <!-- System Performance Hero Group -->
           <div class="pref-group">
             <div class="pref-group-title">System Performance</div>
-            <div class="pref-group-desc">Live hardware metrics refreshed every 2 seconds</div>
-
+            <div class="pref-group-desc">Live hardware metrics refreshed every 2 seconds (Demo Simulation)</div>
             <div class="pref-card">
-              <!-- CPU Row -->
               <div class="action-row">
                 <div class="action-row-info">
                   <div class="title">Processor (CPU)</div>
-                  <div class="subtitle" id="cpu-sub">8 Cores (8 Threads) @ 2841 MHz</div>
+                  <div class="subtitle" id="cpu-sub">4 Cores (8 Threads) @ 2400 MHz</div>
                 </div>
                 <div class="action-suffix">
                   <div class="gtk-progress">
-                    <div class="gtk-progress-fill" id="cpu-fill" style="width: 13.9%;"></div>
-                    <div class="gtk-progress-label" id="cpu-label">13.9%</div>
+                    <div class="gtk-progress-fill" id="cpu-fill" style="width: 24.5%;"></div>
+                    <div class="gtk-progress-label" id="cpu-label">24.5%</div>
                   </div>
                 </div>
               </div>
 
-              <!-- Memory Row -->
               <div class="action-row">
                 <div class="action-row-info">
                   <div class="title">Memory (RAM)</div>
-                  <div class="subtitle" id="ram-sub">4.06 GB used of 7.43 GB</div>
+                  <div class="subtitle" id="ram-sub">6.42 GB used of 16.00 GB</div>
                 </div>
                 <div class="action-suffix">
                   <div class="gtk-progress">
-                    <div class="gtk-progress-fill" id="ram-fill" style="width: 70.7%;"></div>
-                    <div class="gtk-progress-label" id="ram-label">70.7%</div>
+                    <div class="gtk-progress-fill" id="ram-fill" style="width: 40.1%;"></div>
+                    <div class="gtk-progress-label" id="ram-label">40.1%</div>
                   </div>
                 </div>
               </div>
 
-              <!-- Swap Row -->
               <div class="action-row">
                 <div class="action-row-info">
                   <div class="title">Swap Memory</div>
-                  <div class="subtitle">0 GB active (Recommend creating a 4 GB swap file)</div>
+                  <div class="subtitle">0.24 GB used of 4.00 GB</div>
                 </div>
                 <div class="action-suffix">
-                  <span class="sensor-val" style="color: var(--adw-text-secondary); font-size: 11px;">No Swap</span>
+                  <div class="gtk-progress">
+                    <div class="gtk-progress-fill" style="width: 6.0%;"></div>
+                    <div class="gtk-progress-label">6.0%</div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Environment & Hardware Status Group -->
           <div class="pref-group">
+            <div class="pref-group-title">Environment & Hardware Status</div>
             <div class="pref-card">
               <div class="action-row">
                 <div class="action-row-info">
                   <div class="title">CPU Temperature</div>
-                  <div class="subtitle">Intel Package Sensor</div>
+                  <div class="subtitle">Package Thermal Sensor</div>
                 </div>
-                <div class="action-suffix">
-                  <span class="sensor-val" id="temp-val">45.0 °C</span>
-                </div>
+                <div class="action-suffix"><span class="sensor-val" id="temp-val">48.2 °C</span></div>
               </div>
-
               <div class="action-row">
                 <div class="action-row-info">
                   <div class="title">System Uptime</div>
                   <div class="subtitle">Time since last boot</div>
                 </div>
-                <div class="action-suffix">
-                  <span class="sensor-val" id="uptime-val">2h 9m</span>
-                </div>
+                <div class="action-suffix"><span class="sensor-val">4h 18m</span></div>
               </div>
-
               <div class="action-row">
                 <div class="action-row-info">
                   <div class="title">Live Network Speed</div>
-                  <div class="subtitle">Combined Interfaces</div>
+                  <div class="subtitle">Combined interfaces</div>
                 </div>
-                <div class="action-suffix">
-                  <span class="sensor-val" id="net-speed">↓ 0.1 KB/s  ↑ 0.1 KB/s</span>
-                </div>
+                <div class="action-suffix"><span class="sensor-val" id="net-speed">↓ 142.5 KB/s  ↑ 18.4 KB/s</span></div>
               </div>
             </div>
           </div>
 
-          <!-- Active Processes (Top Consumers) Group -->
           <div class="pref-group">
             <div class="pref-group-title">Active Processes (Top Consumers)</div>
             <div class="pref-card" id="process-list">
               <div class="action-row">
                 <div class="action-row-info">
+                  <div class="title">firefox</div>
+                  <div class="subtitle">PID: 4210 • User: demo • RAM: 6.8%</div>
+                </div>
+                <div class="action-suffix"><span class="stat-badge badge-accent">18.4% CPU</span></div>
+              </div>
+              <div class="action-row">
+                <div class="action-row-info">
                   <div class="title">gnome-shell</div>
-                  <div class="subtitle">PID: 1878 • User: taher • RAM: 3.7%</div>
+                  <div class="subtitle">PID: 1520 • User: demo • RAM: 3.1%</div>
                 </div>
-                <div class="action-suffix">
-                  <span class="stat-badge badge-accent">39.3% CPU</span>
-                </div>
+                <div class="action-suffix"><span class="stat-badge badge-accent">9.2% CPU</span></div>
               </div>
               <div class="action-row">
                 <div class="action-row-info">
-                  <div class="title">python3</div>
-                  <div class="subtitle">PID: 11873 • User: taher • RAM: 2.4%</div>
+                  <div class="title">code</div>
+                  <div class="subtitle">PID: 5832 • User: demo • RAM: 4.5%</div>
                 </div>
-                <div class="action-suffix">
-                  <span class="stat-badge badge-accent">22.2% CPU</span>
-                </div>
+                <div class="action-suffix"><span class="stat-badge badge-success">4.1% CPU</span></div>
               </div>
               <div class="action-row">
                 <div class="action-row-info">
-                  <div class="title">kcompactd0</div>
-                  <div class="subtitle">PID: 48 • User: root • RAM: 0.0%</div>
+                  <div class="title">systemd-journald</div>
+                  <div class="subtitle">PID: 412 • User: root • RAM: 0.4%</div>
                 </div>
-                <div class="action-suffix">
-                  <span class="stat-badge badge-accent">15.4% CPU</span>
-                </div>
+                <div class="action-suffix"><span class="stat-badge badge-success">0.8% CPU</span></div>
               </div>
             </div>
           </div>
-
         </div>
 
         <!-- 2. Battery Health -->
         <div id="view-battery" class="content-pane">
           <div class="pref-group">
-            <div class="pref-group-title">Battery & Power</div>
-            <div class="pref-group-desc">Telemetry from /sys/class/power_supply/BAT0</div>
+            <div class="pref-group-title">Battery Overview</div>
+            <div class="pref-group-desc">Hardware telemetry from sysfs power supply</div>
             <div class="pref-card">
               <div class="action-row">
                 <div class="action-row-info">
-                  <div class="title">Charge Level</div>
-                  <div class="subtitle">AC connected • Not charging</div>
+                  <div class="title">Current Charge Level</div>
+                  <div class="subtitle">Discharging • ~5h 12m remaining</div>
                 </div>
-                <div class="action-suffix"><span class="stat-badge badge-success">88%</span></div>
+                <div class="action-suffix">
+                  <div class="gtk-progress">
+                    <div class="gtk-progress-fill" style="width: 82%; background: #2ec27e;"></div>
+                    <div class="gtk-progress-label">82%</div>
+                  </div>
+                </div>
               </div>
               <div class="action-row">
                 <div class="action-row-info">
-                  <div class="title">Health & Wear</div>
-                  <div class="subtitle">Design Capacity: 52000 mWh • Current: 49800 mWh</div>
+                  <div class="title">Battery Health Rating</div>
+                  <div class="subtitle">Excellent condition</div>
                 </div>
-                <div class="action-suffix"><span class="sensor-val">95.7%</span></div>
+                <div class="action-suffix"><span class="stat-badge badge-success">94.2%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <div class="pref-group-title">Technical Hardware Specifications</div>
+            <div class="pref-card">
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">Power Draw / Charging Rate</div><div class="subtitle">Live wattage sensor</div></div>
+                <div class="action-suffix"><span class="sensor-val">7.8 W</span></div>
+              </div>
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">Operating Voltage</div><div class="subtitle">Current cell voltage</div></div>
+                <div class="action-suffix"><span class="sensor-val">11.84 V</span></div>
+              </div>
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">Capacity Comparison (Full vs Design)</div><div class="subtitle">48.9 Wh / 52.0 Wh</div></div>
+                <div class="action-suffix"><span class="sensor-val">94.2%</span></div>
+              </div>
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">Battery Model & Manufacturer</div><div class="subtitle">Linux Workstation Battery (Li-ion)</div></div>
+                <div class="action-suffix"><span class="sensor-val">BAT0</span></div>
+              </div>
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">Charge Cycles</div><div class="subtitle">Total full discharge cycles</div></div>
+                <div class="action-suffix"><span class="sensor-val">114</span></div>
               </div>
             </div>
           </div>
@@ -237,14 +255,40 @@
         <!-- 3. Storage Analyzer -->
         <div id="view-storage" class="content-pane">
           <div class="pref-group">
-            <div class="pref-group-title">Storage Analyzer</div>
+            <div class="pref-group-title">Storage Overview</div>
+            <div class="pref-group-desc">Internal NVMe SSD capacity and allocation</div>
             <div class="pref-card">
               <div class="action-row">
                 <div class="action-row-info">
-                  <div class="title">/ (Root ext4)</div>
-                  <div class="subtitle">Used: 46.2 GB • Free: 182.1 GB</div>
+                  <div class="title">Primary Partition (Root /)</div>
+                  <div class="subtitle">148.4 GB used of 512.0 GB (ext4)</div>
                 </div>
-                <div class="action-suffix"><span class="stat-badge badge-success">Healthy</span></div>
+                <div class="action-suffix">
+                  <div class="gtk-progress">
+                    <div class="gtk-progress-fill" style="width: 29%;"></div>
+                    <div class="gtk-progress-label">29.0%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <div class="pref-group-title">Space Consumption by Category</div>
+            <div class="pref-group-desc">Estimated file space inside user directory</div>
+            <div class="pref-card">
+              <div class="action-row"><div class="action-row-info"><div class="title">Downloads</div><div class="subtitle">/home/demo/Downloads</div></div><span class="sensor-val">14.2 GB</span></div>
+              <div class="action-row"><div class="action-row-info"><div class="title">Documents</div><div class="subtitle">/home/demo/Documents</div></div><span class="sensor-val">6.8 GB</span></div>
+              <div class="action-row"><div class="action-row-info"><div class="title">Videos</div><div class="subtitle">/home/demo/Videos</div></div><span class="sensor-val">22.5 GB</span></div>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <div class="pref-group-title">Safe Cleanup Center</div>
+            <div class="pref-card">
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">Thumbnail Cache</div><div class="subtitle">~/.cache/thumbnails (124 MB)</div></div>
+                <button class="btn-copy" onclick="this.innerText='Cleaned!'">Clean Selected Caches</button>
               </div>
             </div>
           </div>
@@ -253,30 +297,65 @@
         <!-- 4. Maintenance Center -->
         <div id="view-maint" class="content-pane">
           <div class="pref-group">
-            <div class="pref-group-title">Maintenance Actions</div>
+            <div class="pref-group-title">Software Updates</div>
+            <div class="pref-group-desc">Check pending APT packages and Flatpak runtimes</div>
             <div class="pref-card">
               <div class="action-row">
-                <div class="action-row-info">
-                  <div class="title">Clean APT Package Cache</div>
-                  <div class="subtitle">Purge obsolete .deb archives</div>
-                </div>
-                <div class="action-suffix"><button class="btn-copy" onclick="alert('Cleaned!')">Run</button></div>
+                <div class="action-row-info"><div class="title">APT Software Packages</div><div class="subtitle" id="apt-sub">3 packages ready to upgrade</div></div>
+                <button class="btn-copy" onclick="document.getElementById('apt-sub').innerText='All APT packages up to date'">Scan for Updates</button>
+              </div>
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">Flatpak Applications & Runtimes</div><div class="subtitle">Up to date</div></div>
+                <span class="stat-badge badge-success">Synced</span>
               </div>
             </div>
           </div>
+
+          <div class="pref-group">
+            <div class="pref-group-title">System Maintenance Tasks</div>
+            <div class="pref-group-desc">Routine maintenance actions with execution previews</div>
+            <div class="pref-card">
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">Clean APT Package Cache</div><div class="subtitle">sudo apt-get autoremove &amp;&amp; sudo apt-get clean</div></div>
+                <button class="btn-copy" onclick="logMaint('APT cache cleaned — 210 MB freed.')">Preview &amp; Run</button>
+              </div>
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">Vacuum Systemd Journal Logs</div><div class="subtitle">sudo journalctl --vacuum-time=7d</div></div>
+                <button class="btn-copy" onclick="logMaint('Systemd logs trimmed to last 7 days.')">Preview &amp; Run</button>
+              </div>
+            </div>
+          </div>
+          <div class="adw-log" id="maint-log" style="background:#161616;padding:10px 14px;border-radius:8px;font-family:monospace;font-size:12px;color:#62a0ea;">$ Maintenance service ready.</div>
         </div>
 
         <!-- 5. Backup Assistant -->
         <div id="view-backup" class="content-pane">
           <div class="pref-group">
-            <div class="pref-group-title">Backup Assistant</div>
+            <div class="pref-group-title">Create New Backup</div>
+            <div class="pref-group-desc">Archive personal documents with SHA-256 cryptographic verification</div>
             <div class="pref-card">
+              <div class="action-row"><div class="action-row-info"><div class="title">Source Directory</div><div class="subtitle">/home/demo/Documents</div></div></div>
+              <div class="action-row"><div class="action-row-info"><div class="title">Backup Destination</div><div class="subtitle">/home/demo/Backups</div></div></div>
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">Compression Format</div><div class="subtitle">tar.gz (Gzip Compressed Tarball)</div></div>
+                <button class="btn-copy" onclick="addDemoBackup()">Start Backup Archive</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <div class="pref-group-title">Previous Backups &amp; Catalog</div>
+            <div class="pref-group-desc">Archived packages with integrity status (backups.db)</div>
+            <div class="pref-card" id="backup-list">
               <div class="action-row">
                 <div class="action-row-info">
-                  <div class="title">Local Backups (backups.db)</div>
-                  <div class="subtitle">SHA256 verified integrity</div>
+                  <div class="title">documents_backup_2026-11-25.tar.gz</div>
+                  <div class="subtitle">142.8 MB • SHA-256 Verified</div>
                 </div>
-                <div class="action-suffix"><span class="stat-badge badge-accent">Active</span></div>
+                <div class="action-suffix">
+                  <button class="btn-copy" onclick="alert('SHA-256 Checksum Verified OK!')">Verify Integrity</button>
+                  <button class="btn-copy" onclick="alert('Demo restore preview triggered')">Restore...</button>
+                </div>
               </div>
             </div>
           </div>
@@ -285,14 +364,41 @@
         <!-- 6. Clipboard Manager -->
         <div id="view-clipboard" class="content-pane">
           <div class="pref-group">
-            <div class="pref-group-title">Clipboard History</div>
+            <div class="pref-group-title">Clipboard Controls</div>
             <div class="pref-card">
               <div class="action-row">
                 <div class="action-row-info">
-                  <div class="title">Encrypted SQLite DB</div>
-                  <div class="subtitle">clipboard.db</div>
+                  <div class="title">Active Clipboard Monitoring</div>
+                  <div class="subtitle">Record copied text snippets into local encrypted SQLite database</div>
                 </div>
-                <div class="action-suffix"><span class="stat-badge badge-success">Listening</span></div>
+                <div class="action-suffix">
+                  <span class="stat-badge badge-success">ON</span>
+                  <button class="btn-copy" onclick="document.getElementById('clip-list').innerHTML=''">Clear Entire History</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <div class="pref-group-title">Clipboard History</div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input type="text" id="clip-input" placeholder="Test adding a snippet..." style="flex:1;background:#1c1c1c;border:1px solid rgba(255,255,255,0.1);color:#fff;padding:8px 12px;border-radius:8px;font-size:12.5px;">
+              <button class="btn-copy" onclick="addClip()">Add Snippet</button>
+            </div>
+            <div class="pref-card" id="clip-list">
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">sudo apt update &amp;&amp; sudo apt upgrade -y</div><div class="subtitle">Saved in clipboard.db • 5m ago</div></div>
+                <div class="action-suffix">
+                  <button class="btn-copy" onclick="alert('Copied!')">Copy Again</button>
+                  <button class="btn-copy" onclick="this.closest('.action-row').remove()">Delete</button>
+                </div>
+              </div>
+              <div class="action-row">
+                <div class="action-row-info"><div class="title">https://github.com/taherhussain-dev/taher-linux-control-center</div><div class="subtitle">Saved in clipboard.db • 22m ago</div></div>
+                <div class="action-suffix">
+                  <button class="btn-copy" onclick="alert('Copied!')">Copy Again</button>
+                  <button class="btn-copy" onclick="this.closest('.action-row').remove()">Delete</button>
+                </div>
               </div>
             </div>
           </div>
@@ -301,12 +407,18 @@
         <!-- 7. Application Launcher -->
         <div id="view-launcher" class="content-pane">
           <div class="pref-group">
+            <div class="pref-group-title">Search Applications</div>
+            <div class="pref-group-desc">Instant index across system and flatpak desktop apps</div>
+            <input type="text" id="app-search" oninput="filterApps()" placeholder="Filter applications..." style="width:100%;background:#1c1c1c;border:1px solid rgba(255,255,255,0.1);color:#fff;padding:9px 12px;border-radius:8px;font-size:13px;margin-bottom:12px;">
+          </div>
+
+          <div class="pref-group">
             <div class="pref-group-title">Installed Applications</div>
-            <div class="pref-card">
-              <div class="action-row">
-                <div class="action-row-info"><div class="title">Terminal</div><div class="subtitle">GNOME Terminal</div></div>
-                <div class="action-suffix"><button class="btn-copy">Launch</button></div>
-              </div>
+            <div class="pref-card" id="apps-list">
+              <div class="action-row"><div class="action-row-info"><div class="title">Files</div><div class="subtitle">Browse local files and folders</div></div><button class="btn-copy" onclick="alert('Demo: Opening Files')">Open</button></div>
+              <div class="action-row"><div class="action-row-info"><div class="title">Terminal</div><div class="subtitle">Use the command line</div></div><button class="btn-copy" onclick="alert('Demo: Opening Terminal')">Open</button></div>
+              <div class="action-row"><div class="action-row-info"><div class="title">Firefox Web Browser</div><div class="subtitle">Browse the World Wide Web</div></div><button class="btn-copy" onclick="alert('Demo: Opening Firefox')">Open</button></div>
+              <div class="action-row"><div class="action-row-info"><div class="title">Text Editor</div><div class="subtitle">Edit text files</div></div><button class="btn-copy" onclick="alert('Demo: Opening Text Editor')">Open</button></div>
             </div>
           </div>
         </div>
@@ -314,36 +426,68 @@
         <!-- 8. Network Monitor -->
         <div id="view-network" class="content-pane">
           <div class="pref-group">
-            <div class="pref-group-title">Network Interface</div>
+            <div class="pref-group-title">Live Network Activity</div>
+            <div class="pref-group-desc">Real-time bandwidth usage and session data counters</div>
             <div class="pref-card">
-              <div class="action-row">
-                <div class="action-row-info"><div class="title">wlan0</div><div class="subtitle">192.168.1.104</div></div>
-                <div class="action-suffix"><span class="stat-badge badge-success">Connected</span></div>
-              </div>
+              <div class="action-row"><div class="action-row-info"><div class="title">Internet Connection Status</div><div class="subtitle">Latency: 14 ms</div></div><span class="stat-badge badge-success">Connected</span></div>
+              <div class="action-row"><div class="action-row-info"><div class="title">Download Throughput</div><div class="subtitle">Incoming rate</div></div><span class="sensor-val" id="net-dl">142.5 KB/s</span></div>
+              <div class="action-row"><div class="action-row-info"><div class="title">Upload Throughput</div><div class="subtitle">Outgoing rate</div></div><span class="sensor-val" id="net-ul">18.4 KB/s</span></div>
+              <div class="action-row"><div class="action-row-info"><div class="title">Session Data Transferred</div><div class="subtitle">Total RX / TX since boot</div></div><span class="sensor-val">1.42 GB / 240 MB</span></div>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <div class="pref-group-title">Network Hardware &amp; Interfaces</div>
+            <div class="pref-card">
+              <div class="action-row"><div class="action-row-info"><div class="title">wlan0 (Wi-Fi)</div><div class="subtitle">IPv4: 192.168.1.42 • MAC: 00:1A:2B:3C:4D:5E</div></div><span class="stat-badge badge-success">UP</span></div>
+              <div class="action-row"><div class="action-row-info"><div class="title">lo (Loopback)</div><div class="subtitle">IPv4: 127.0.0.1</div></div><span class="stat-badge badge-accent">LOCAL</span></div>
             </div>
           </div>
         </div>
 
-        <!-- 9. About -->
+        <!-- 9. About & System -->
         <div id="view-about" class="content-pane">
           <div class="pref-group">
-            <div class="pref-group-title">About Taher Linux Control Center</div>
+            <div class="pref-group-title">Interface Appearance</div>
+            <div class="pref-group-desc">Customize dark or light preview theme</div>
             <div class="pref-card">
               <div class="action-row">
-                <div class="action-row-info">
-                  <div class="title">Version 1.0</div>
-                  <div class="subtitle">Personal Linux Utilities Suite for Zorin OS</div>
+                <div class="action-row-info"><div class="title">Theme Mode</div><div class="subtitle">Switch preview window appearance</div></div>
+                <div class="action-suffix">
+                  <button class="btn-copy" onclick="setTheme('dark')">Dark</button>
+                  <button class="btn-copy" onclick="setTheme('light')">Light</button>
                 </div>
-                <div class="action-suffix"><span class="sensor-val">Mohd Taher Hussain</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <div class="pref-group-title">Device &amp; Operating System Profile</div>
+            <div class="pref-card">
+              <div class="action-row"><div class="action-row-info"><div class="title">Device Profile</div><div class="subtitle">Linux Workstation (Demo Preview)</div></div><span class="sensor-val">x86_64</span></div>
+              <div class="action-row"><div class="action-row-info"><div class="title">Operating System</div><div class="subtitle">Ubuntu / Zorin OS • GTK4 + Libadwaita</div></div><span class="sensor-val">Linux 6.8</span></div>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <div class="pref-group-title">About This Application</div>
+            <div class="pref-card">
+              <div class="action-row">
+                <div class="action-row-info" style="display:flex;align-items:center;gap:12px;">
+                  <img src="assets/icon.svg" width="36" height="36" alt="Logo">
+                  <div>
+                    <div class="title">Taher Linux Control Center</div>
+                    <div class="subtitle">v1.0 • 8 Integrated Linux Utilities Suite</div>
+                  </div>
+                </div>
+                <a href="https://github.com/taherhussain-dev/taher-linux-control-center" target="_blank" class="btn-copy" style="text-decoration:none;">GitHub</a>
               </div>
             </div>
           </div>
         </div>
 
       </main>
-
     </div>
-
   </div>
 
   <!-- Bottom quick install strip -->
@@ -363,16 +507,85 @@
     }
 
     function triggerRefresh() {
-      const cpu = (10 + Math.random() * 15).toFixed(1);
+      const cpu = (12 + Math.random() * 24).toFixed(1);
       document.getElementById('cpu-fill').style.width = cpu + '%';
       document.getElementById('cpu-label').innerText = cpu + '%';
 
-      const temp = (43 + Math.random() * 5).toFixed(1);
+      const ramUsed = (5.8 + Math.random() * 1.4).toFixed(2);
+      const ramPct = ((ramUsed / 16.0) * 100).toFixed(1);
+      document.getElementById('ram-sub').innerText = `${ramUsed} GB used of 16.00 GB`;
+      document.getElementById('ram-fill').style.width = ramPct + '%';
+      document.getElementById('ram-label').innerText = ramPct + '%';
+
+      const temp = (44 + Math.random() * 8).toFixed(1);
       document.getElementById('temp-val').innerText = temp + ' °C';
 
-      const dl = (Math.random() * 2.5).toFixed(1);
-      const ul = (Math.random() * 0.8).toFixed(1);
+      const dl = (40 + Math.random() * 220).toFixed(1);
+      const ul = (5 + Math.random() * 35).toFixed(1);
       document.getElementById('net-speed').innerText = `↓ ${dl} KB/s  ↑ ${ul} KB/s`;
+      document.getElementById('net-dl').innerText = `${dl} KB/s`;
+      document.getElementById('net-ul').innerText = `${ul} KB/s`;
+    }
+
+    function logMaint(msg) {
+      document.getElementById('maint-log').innerHTML += `<br>[${new Date().toLocaleTimeString()}] ${msg}`;
+    }
+
+    function addDemoBackup() {
+      const list = document.getElementById('backup-list');
+      const row = document.createElement('div');
+      row.className = 'action-row';
+      row.innerHTML = `
+        <div class="action-row-info">
+          <div class="title">documents_backup_${new Date().toISOString().slice(0,10)}.tar.gz</div>
+          <div class="subtitle">148.2 MB • SHA-256 Verified (Demo)</div>
+        </div>
+        <div class="action-suffix">
+          <button class="btn-copy" onclick="alert('SHA-256 Checksum Verified OK!')">Verify Integrity</button>
+          <button class="btn-copy" onclick="alert('Demo restore preview triggered')">Restore...</button>
+        </div>`;
+      list.prepend(row);
+    }
+
+    function addClip() {
+      const input = document.getElementById('clip-input');
+      if (!input.value.trim()) return;
+      const list = document.getElementById('clip-list');
+      const row = document.createElement('div');
+      row.className = 'action-row';
+      row.innerHTML = `
+        <div class="action-row-info"><div class="title"></div><div class="subtitle">Saved in clipboard.db • Just now</div></div>
+        <div class="action-suffix">
+          <button class="btn-copy" onclick="alert('Copied!')">Copy Again</button>
+          <button class="btn-copy" onclick="this.closest('.action-row').remove()">Delete</button>
+        </div>`;
+      row.querySelector('.title').textContent = input.value;
+      list.prepend(row);
+      input.value = '';
+    }
+
+    function filterApps() {
+      const q = document.getElementById('app-search').value.toLowerCase();
+      document.querySelectorAll('#apps-list .action-row').forEach(r => {
+        r.style.display = r.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function setTheme(mode) {
+      const r = document.documentElement.style;
+      if (mode === 'light') {
+        r.setProperty('--adw-bg', '#fafafa');
+        r.setProperty('--adw-sidebar', '#ebebeb');
+        r.setProperty('--adw-card-bg', '#ffffff');
+        r.setProperty('--adw-text', '#241f31');
+        r.setProperty('--adw-text-secondary', '#5e5c64');
+      } else {
+        r.setProperty('--adw-bg', '#242424');
+        r.setProperty('--adw-sidebar', '#1e1e1e');
+        r.setProperty('--adw-card-bg', '#2e2e2e');
+        r.setProperty('--adw-text', '#ffffff');
+        r.setProperty('--adw-text-secondary', '#9a9996');
+      }
     }
 
     function copyInstall() {
@@ -380,9 +593,7 @@
       alert('Copied terminal install command!');
     }
 
-    // Auto-refresh tick like GLib.timeout_add_seconds in monitor_view.py
     setInterval(triggerRefresh, 2000);
   </script>
-
 </body>
 </html>
