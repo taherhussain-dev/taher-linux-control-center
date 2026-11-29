@@ -1,356 +1,328 @@
 :root {
-  --bg-window: #242424;
-  --bg-sidebar: #1e1e1e;
-  --bg-card: #2e2e2e;
-  --bg-card-hover: #383838;
-  --text-primary: #ffffff;
-  --text-secondary: #a0a0a0;
-  --accent-blue: #3584e4;
-  --accent-green: #33d17a;
-  --accent-amber: #e5a50a;
-  --accent-red: #e01b24;
-  --border-light: rgba(255, 255, 255, 0.08);
-  --radius-card: 12px;
-  --radius-btn: 8px;
-  --font-family: -apple-system, BlinkMacSystemFont, "Cantarell", "Ubuntu", "Segoe UI", Roboto, sans-serif;
+  --adw-bg: #242424;
+  --adw-sidebar: #1e1e1e;
+  --adw-card-bg: #2e2e2e;
+  --adw-card-border: rgba(255, 255, 255, 0.07);
+  --adw-accent: #3584e4;
+  --adw-sidebar-selected: #3584e4;
+  --adw-text: #ffffff;
+  --adw-text-secondary: #9a9996;
+  --adw-subtext: #77767b;
+  --font-stack: -apple-system, BlinkMacSystemFont, "Cantarell", "Ubuntu", "Segoe UI", Roboto, sans-serif;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 body {
-  background: #121212;
-  color: var(--text-primary);
-  font-family: var(--font-family);
+  background: #0f141c;
+  color: var(--adw-text);
+  font-family: var(--font-stack);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
-
-/* Header */
-.top-header {
-  background: #1a1a1a;
-  border-bottom: 1px solid var(--border-light);
-  padding: 1rem 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand-section {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.brand-section img {
-  width: 42px;
-  height: 42px;
-}
-
-.brand-title h1 {
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.brand-title p {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.btn-github {
-  background: var(--accent-blue);
-  color: white;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 8px 16px;
-  border-radius: var(--radius-btn);
-}
-
-/* Quick install bar */
-.install-bar {
-  background: #1e1e1e;
-  border-bottom: 1px solid var(--border-light);
-  padding: 0.75rem 2rem;
-  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  font-size: 0.85rem;
+  padding: 24px;
 }
 
-.install-bar code {
-  color: #78aeed;
-  background: #141414;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-family: monospace;
-}
-
-.copy-btn {
-  background: #333;
-  color: #fff;
-  border: 1px solid #444;
-  padding: 5px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.75rem;
-}
-
-/* App Window (Libadwaita / Zorin Style) */
-.desktop-window {
-  width: 95%;
-  max-width: 1100px;
-  margin: 1.8rem auto 3rem;
-  background: var(--bg-window);
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.7);
+/* App Window Shell */
+.gnome-window {
+  width: 980px;
+  max-width: 100%;
+  height: 680px;
+  background: var(--adw-bg);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  min-height: 600px;
 }
 
-/* Titlebar */
-.titlebar {
-  background: #181818;
+/* GNOME / Libadwaita Titlebar */
+.adw-headerbar {
+  height: 48px;
+  background: #1c1c1c;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  height: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
+  padding: 0 14px;
+  user-select: none;
 }
 
-.window-dots {
+.window-controls-left {
   display: flex;
+  align-items: center;
   gap: 8px;
+  width: 80px;
 }
 
-.dot { width: 12px; height: 12px; border-radius: 50%; }
-.dot.close { background: #ff5f56; }
-.dot.min { background: #ffbd2e; }
-.dot.max { background: #27c93f; }
+.window-title-block {
+  text-align: center;
+}
 
-.window-title {
-  font-size: 0.85rem;
-  font-weight: 600;
+.window-title-block .title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #eeeeec;
+}
+
+.window-title-block .subtitle {
+  font-size: 10px;
+  color: var(--adw-text-secondary);
+}
+
+.window-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 80px;
+  justify-content: flex-end;
+}
+
+.header-btn {
+  background: transparent;
+  border: none;
   color: #d0d0d0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: background 0.15s;
 }
 
-/* Main Split */
-.window-body {
+.header-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.win-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.win-dot.close { background: #e01b24; }
+.win-dot.min { background: #e5a50a; }
+.win-dot.max { background: #33d17a; }
+
+/* Main Split View */
+.adw-split-view {
   display: flex;
   flex: 1;
+  overflow: hidden;
 }
 
-/* Libadwaita Sidebar */
-.window-sidebar {
-  width: 230px;
-  background: var(--bg-sidebar);
-  border-right: 1px solid var(--border-light);
-  padding: 12px 8px;
+/* Sidebar */
+.adw-sidebar {
+  width: 250px;
+  background: var(--adw-sidebar);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 8px;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
-.sidebar-category {
-  font-size: 0.7rem;
+.sidebar-heading {
+  font-size: 10px;
   font-weight: 700;
-  text-transform: uppercase;
-  color: var(--text-secondary);
+  letter-spacing: 0.6px;
+  color: var(--adw-text-secondary);
   padding: 8px 12px 4px;
-  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-.nav-row {
+.sidebar-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 9px 12px;
-  border-radius: 8px;
-  color: #ccc;
-  font-size: 0.88rem;
+  padding: 8px 12px;
+  border-radius: 7px;
+  color: #deddda;
+  font-size: 13px;
   cursor: pointer;
   background: transparent;
   border: none;
   width: 100%;
   text-align: left;
-  transition: all 0.15s ease;
+  transition: background 0.15s;
 }
 
-.nav-row:hover {
+.sidebar-row:hover {
   background: rgba(255, 255, 255, 0.05);
   color: #fff;
 }
 
-.nav-row.active {
-  background: var(--accent-blue);
+.sidebar-row.active {
+  background: var(--adw-accent);
   color: #ffffff;
   font-weight: 600;
 }
 
-.nav-row svg {
-  width: 18px;
-  height: 18px;
+.sidebar-row svg {
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
 }
 
-/* View Area */
-.window-content {
+/* Content Area */
+.adw-content {
   flex: 1;
-  padding: 24px 28px;
+  background: var(--adw-bg);
   overflow-y: auto;
+  padding: 24px 32px;
 }
 
-.tab-pane {
+.content-pane {
   display: none;
 }
 
-.tab-pane.active {
+.content-pane.active {
   display: block;
 }
 
-.pane-heading {
-  margin-bottom: 20px;
-}
-
-.pane-heading h2 {
-  font-size: 1.35rem;
-  font-weight: 700;
-}
-
-.pane-heading p {
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  margin-top: 3px;
-}
-
-/* Cards (Libadwaita PreferencesGroup style) */
+/* PreferencesGroup & ActionRows */
 .pref-group {
-  background: var(--bg-card);
-  border-radius: var(--radius-card);
-  border: 1px solid var(--border-light);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.pref-group-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #eeeeec;
+  margin-bottom: 2px;
+}
+
+.pref-group-desc {
+  font-size: 12px;
+  color: var(--adw-text-secondary);
+  margin-bottom: 8px;
+}
+
+.pref-card {
+  background: var(--adw-card-bg);
+  border-radius: 10px;
+  border: 1px solid var(--adw-card-border);
   overflow: hidden;
 }
 
-.pref-row {
+.action-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 18px;
-  border-bottom: 1px solid var(--border-light);
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.pref-row:last-child {
+.action-row:last-child {
   border-bottom: none;
 }
 
-.pref-title {
-  font-size: 0.92rem;
+.action-row-info .title {
+  font-size: 13px;
   font-weight: 600;
+  color: #eeeeec;
 }
 
-.pref-subtitle {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
+.action-row-info .subtitle {
+  font-size: 11.5px;
+  color: var(--adw-text-secondary);
   margin-top: 2px;
 }
 
-/* Dials & Gauges */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
+.action-suffix {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.stat-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-card);
-  padding: 16px;
-}
-
-.stat-label {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
-.stat-val {
-  font-size: 1.6rem;
-  font-weight: 700;
-  margin: 6px 0;
-}
-
-.meter-track {
-  width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 3px;
+/* GTK Progress Bar style */
+.gtk-progress {
+  width: 160px;
+  height: 18px;
+  background: #1e1e1e;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
   overflow: hidden;
 }
 
-.meter-fill {
+.gtk-progress-fill {
   height: 100%;
-  background: var(--accent-blue);
-  border-radius: 3px;
+  background: var(--adw-accent);
   transition: width 0.4s ease;
 }
 
-.btn-adw {
-  background: #3c3c3c;
+.gtk-progress-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 600;
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  padding: 7px 14px;
-  border-radius: var(--radius-btn);
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.15s;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 
-.btn-adw:hover {
-  background: #4a4a4a;
+.sensor-val {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #eeeeec;
 }
 
-.btn-destructive {
-  background: #8b1818;
-  color: #fff;
-  border: 1px solid #c02020;
+/* Process badges */
+.stat-badge {
+  border-radius: 9999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
-.btn-destructive:hover {
-  background: #a82020;
+.badge-accent {
+  background-color: rgba(53, 132, 228, 0.2);
+  color: #3584e4;
 }
 
-/* Terminal Log */
-.adw-log {
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 12px 16px;
+.badge-success {
+  background-color: rgba(46, 194, 126, 0.2);
+  color: #2ec27e;
+}
+
+.install-strip {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--adw-text-secondary);
+}
+
+.install-strip code {
+  background: #1c222c;
+  color: #78aeed;
+  padding: 6px 12px;
+  border-radius: 6px;
   font-family: monospace;
-  font-size: 0.82rem;
-  color: #62a0ea;
-  min-height: 90px;
-  line-height: 1.5;
 }
 
-footer {
-  text-align: center;
-  padding: 1.5rem;
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-  border-top: 1px solid var(--border-light);
-  background: #161616;
+.btn-copy {
+  background: #2a3444;
+  color: #fff;
+  border: 1px solid #3c4c64;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
 }
