@@ -4,7 +4,7 @@
   <p><b>A modern, local-first control hub and utility suite for Linux workstations.</b></p>
   
   <p>
-    <a href="https://taherhussain-dev.github.io/taher-linux-control-center/web/" target="_blank"><b>Live Web Demo (Open Preview)</b></a> •
+    <a href="https://taherhussain-dev.github.io/taher-linux-control-center/" target="_blank"><b>Live Web Demo (Open Preview)</b></a> •
     <a href="#quick-install"><b>Quick Install</b></a> •
     <a href="#included-tools"><b>Utilities</b></a> •
     <a href="#database-architecture"><b>Database</b></a>
@@ -18,7 +18,7 @@
 You can try the complete UI and simulate utilities directly in your browser:
 
 🔗 **Preview Link (Click to open in new tab):**  
-<a href="https://taherhussain-dev.github.io/taher-linux-control-center/web/" target="_blank"><b>https://taherhussain-dev.github.io/taher-linux-control-center/web/</b></a>
+<a href="https://taherhussain-dev.github.io/taher-linux-control-center/" target="_blank"><b>https://taherhussain-dev.github.io/taher-linux-control-center/</b></a>
 
 > **Tip:** You can also copy and paste the link into any browser tab or mobile device.
 
