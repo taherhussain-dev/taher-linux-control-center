@@ -3,239 +3,354 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apex Control Center — Modern Linux System Suite</title>
+  <title>Taher Linux Control Center</title>
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <nav class="navbar">
-    <a href="#" class="brand">
-      <img src="assets/icon.svg" alt="Apex Logo">
-      <div class="brand-text">
-        <h1>Apex Control Center</h1>
+  <!-- Top bar -->
+  <header class="top-header">
+    <div class="brand-section">
+      <img src="assets/icon.svg" alt="Taher Linux Control Center Logo">
+      <div class="brand-title">
+        <h1>Taher Linux Control Center</h1>
+        <p>Personal Linux Utilities Suite • Zorin OS & GNOME</p>
       </div>
-      <span class="badge">v1.2 Live Preview</span>
-    </a>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#installation">Installation</a>
-      <a href="https://github.com/taherhussain221-sketch/taher-linux-control-center" target="_blank" class="btn-primary">GitHub Repository</a>
     </div>
-  </nav>
-
-  <!-- Hero Header -->
-  <header class="hero">
-    <h2>The Native Control Center for Linux Workstations</h2>
-    <p>Monitor resources, manage backups, analyze storage, and clean system bloat — fast, lightweight, and local-first.</p>
-    
-    <div class="install-pill" id="installation">
-      <span style="color: #64748b;">$</span>
-      <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/taherhussain221-sketch/taher-linux-control-center/main/install.sh | bash</code>
-      <button class="copy-btn" onclick="copyInstallCode()">Copy</button>
+    <div class="top-actions">
+      <a href="https://github.com/taherhussain-dev/taher-linux-control-center" target="_blank" class="btn-github">View on GitHub</a>
     </div>
   </header>
 
-  <!-- Interactive Desktop Preview -->
-  <main class="preview-container">
-    <!-- Sidebar Navigation -->
-    <aside class="app-sidebar">
-      <span class="sidebar-title">Utilities</span>
-      <button class="nav-item active" data-target="dashboard" onclick="switchTab('dashboard')">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        System Monitor
-      </button>
-      <button class="nav-item" data-target="maintenance" onclick="switchTab('maintenance')">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-        System Cleaner
-      </button>
-      <button class="nav-item" data-target="storage" onclick="switchTab('storage')">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1.5 3 3.5 3h9c2 0 3.5-1 3.5-3V7c0-2-1.5-3-3.5-3h-9C5.5 4 4 5 4 7zm0 5h16"/></svg>
-        Disk Analyzer
-      </button>
-      <button class="nav-item" data-target="clipboard" onclick="switchTab('clipboard')">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-        Clipboard History
-      </button>
-      <button class="nav-item" data-target="backup" onclick="switchTab('backup')">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-        Backup Manager
-      </button>
-    </aside>
+  <!-- One line install helper -->
+  <div class="install-bar">
+    <span>Quick Install:</span>
+    <code id="cmd-text">curl -fsSL https://raw.githubusercontent.com/taherhussain-dev/taher-linux-control-center/main/install.sh | bash</code>
+    <button class="copy-btn" onclick="copyCmd()">Copy Command</button>
+  </div>
 
-    <!-- Dynamic Content Area -->
-    <section class="app-content">
-      
-      <!-- Panel 1: System Monitor -->
-      <div id="dashboard" class="view-panel active">
-        <div class="view-header">
-          <h3>Workstation Health</h3>
-          <p>Real-time CPU cores, memory utilization, and network socket activity.</p>
-        </div>
-
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <span class="title">CPU Load</span>
-            <div class="value" id="cpu-val">24%</div>
-            <div class="progress-bar"><div class="progress-fill" id="cpu-bar" style="width: 24%;"></div></div>
-          </div>
-          <div class="metric-card">
-            <span class="title">Memory Usage</span>
-            <div class="value" id="ram-val">5.2 GB</div>
-            <div class="progress-bar"><div class="progress-fill" id="ram-bar" style="width: 33%; background: #818cf8;"></div></div>
-          </div>
-          <div class="metric-card">
-            <span class="title">Storage Free</span>
-            <div class="value">342 GB</div>
-            <div class="progress-bar"><div class="progress-fill" style="width: 65%; background: #34d399;"></div></div>
-          </div>
-        </div>
-
-        <div class="action-list">
-          <div class="action-row">
-            <div class="info">
-              <h4>System Kernel</h4>
-              <p>Linux 6.8.0-generic • Architecture: x86_64</p>
-            </div>
-            <span class="badge" style="background: rgba(52, 211, 153, 0.1); color: #34d399; border-color: rgba(52, 211, 153, 0.3);">Healthy</span>
-          </div>
-          <div class="action-row">
-            <div class="info">
-              <h4>Active Network Interface</h4>
-              <p>wlan0 (192.168.1.104) • Latency: 12ms</p>
-            </div>
-            <span class="badge" style="background: rgba(56, 189, 248, 0.1); color: #38bdf8;">Online</span>
-          </div>
-        </div>
+  <!-- Real Desktop App Mock Window -->
+  <div class="desktop-window">
+    <div class="titlebar">
+      <div class="window-dots">
+        <span class="dot close"></span>
+        <span class="dot min"></span>
+        <span class="dot max"></span>
       </div>
+      <div class="window-title">Taher Linux Control Center</div>
+      <div style="width: 48px;"></div>
+    </div>
 
-      <!-- Panel 2: Maintenance -->
-      <div id="maintenance" class="view-panel">
-        <div class="view-header">
-          <h3>System Cleanup & Maintenance</h3>
-          <p>Safely purge APT packages, thumbnails, and old cache logs.</p>
+    <div class="window-body">
+      <!-- Exact 8 Utilities from your Python GTK system app -->
+      <aside class="window-sidebar">
+        <span class="sidebar-category">Monitoring</span>
+        <button class="nav-row active" onclick="showPane('monitor', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          System Monitor
+        </button>
+        <button class="nav-row" onclick="showPane('network', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.393 9.326c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+          Network Monitor
+        </button>
+        <button class="nav-row" onclick="showPane('battery', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Battery Health
+        </button>
+
+        <span class="sidebar-category" style="margin-top: 10px;">Maintenance</span>
+        <button class="nav-row" onclick="showPane('cleaner', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          System Cleaner
+        </button>
+        <button class="nav-row" onclick="showPane('storage', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1.5 3 3.5 3h9c2 0 3.5-1 3.5-3V7c0-2-1.5-3-3.5-3h-9C5.5 4 4 5 4 7zm0 5h16"/></svg>
+          Storage Analyzer
+        </button>
+
+        <span class="sidebar-category" style="margin-top: 10px;">Tools</span>
+        <button class="nav-row" onclick="showPane('clipboard', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Clipboard Service
+        </button>
+        <button class="nav-row" onclick="showPane('backup', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+          Backup Manager
+        </button>
+        <button class="nav-row" onclick="showPane('launcher', this)">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          App Launcher
+        </button>
+      </aside>
+
+      <!-- Main Contents -->
+      <main class="window-content">
+
+        <!-- 1. System Monitor View -->
+        <div id="pane-monitor" class="tab-pane active">
+          <div class="pane-heading">
+            <h2>System Monitor</h2>
+            <p>Real-time CPU and memory telemetry from /proc subsystem.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">CPU Utilization</span>
+              <div class="stat-val" id="cpu-num" style="color: #62a0ea;">22%</div>
+              <div class="meter-track"><div class="meter-fill" id="cpu-fill" style="width: 22%;"></div></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">RAM Usage</span>
+              <div class="stat-val" id="ram-num" style="color: #57e389;">5.2 GB / 16 GB</div>
+              <div class="meter-track"><div class="meter-fill" id="ram-fill" style="width: 32%; background: #57e389;"></div></div>
+            </div>
+          </div>
+
+          <div class="pref-group">
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Operating System</div>
+                <div class="pref-subtitle">Zorin OS 17.2 / Ubuntu Linux x86_64</div>
+              </div>
+              <span style="color: #57e389; font-weight: 600; font-size: 0.85rem;">Active</span>
+            </div>
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Kernel Version</div>
+                <div class="pref-subtitle">Linux 6.8.0-generic</div>
+              </div>
+              <button class="btn-adw" onclick="alert('Kernel is running latest LTS tree.')">Details</button>
+            </div>
+          </div>
         </div>
 
-        <div class="action-list">
-          <div class="action-row">
-            <div class="info">
-              <h4>Clean Package Cache (APT / Pacman)</h4>
-              <p>Removes outdated .deb / archive packages from /var/cache.</p>
-            </div>
-            <button class="btn-secondary" onclick="triggerCleanAction('apt-clean')">Run Clean</button>
+        <!-- 2. Network Monitor View -->
+        <div id="pane-network" class="tab-pane">
+          <div class="pane-heading">
+            <h2>Network Monitor</h2>
+            <p>Direct socket monitoring and network throughput metrics.</p>
           </div>
-          <div class="action-row">
-            <div class="info">
-              <h4>Clear User Thumbnails</h4>
-              <p>Frees disk inodes from ~/.cache/thumbnails.</p>
+          <div class="pref-group">
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Active Wireless Adapter (wlan0)</div>
+                <div class="pref-subtitle">IPv4: 192.168.1.104 • Gateway: 192.168.1.1</div>
+              </div>
+              <span style="color: #57e389; font-weight: 600;">Connected</span>
             </div>
-            <button class="btn-secondary" onclick="triggerCleanAction('thumbnail-purge')">Purge</button>
-          </div>
-          <div class="action-row">
-            <div class="info">
-              <h4>Vacuum System Journal Logs</h4>
-              <p>Rotates and trims systemd journal logs to retain at most 100MB.</p>
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">RX Traffic / TX Traffic</div>
+                <div class="pref-subtitle">Download: 1.4 MB/s • Upload: 240 KB/s</div>
+              </div>
+              <button class="btn-adw" onclick="alert('Socket buffer refreshed')">Refresh</button>
             </div>
-            <button class="btn-secondary" onclick="triggerCleanAction('journalctl-vacuum')">Vacuum</button>
           </div>
         </div>
 
-        <div class="terminal-window" id="maintenance-log">
-          $ apex-cleaner ready. Click any action above to test simulation.
+        <!-- 3. Battery Health View -->
+        <div id="pane-battery" class="tab-pane">
+          <div class="pane-heading">
+            <h2>Battery Health</h2>
+            <p>Power statistics gathered from /sys/class/power_supply/BAT0.</p>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Battery Level</span>
+              <div class="stat-val" style="color: #57e389;">88%</div>
+              <div class="meter-track"><div class="meter-fill" style="width: 88%; background: #57e389;"></div></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Health & Capacity</span>
+              <div class="stat-val" style="color: #62a0ea;">96.4%</div>
+              <div class="meter-track"><div class="meter-fill" style="width: 96%; background: #62a0ea;"></div></div>
+            </div>
+          </div>
+          <div class="pref-group">
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Power Profile Mode</div>
+                <div class="pref-subtitle">Currently set to Balanced mode</div>
+              </div>
+              <button class="btn-adw" onclick="alert('Power profile switched!')">Cycle Profile</button>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <!-- Panel 3: Storage -->
-      <div id="storage" class="view-panel">
-        <div class="view-header">
-          <h3>Storage & Inode Distribution</h3>
-          <p>Scan directory footprints across root and user home mounts.</p>
+        <!-- 4. System Cleaner View -->
+        <div id="pane-cleaner" class="tab-pane">
+          <div class="pane-heading">
+            <h2>System Cleaner</h2>
+            <p>Safely clear disk caches, APT package bloat, and system logs.</p>
+          </div>
+          <div class="pref-group">
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Clean APT Package Cache</div>
+                <div class="pref-subtitle">Deletes cached .deb installation archives</div>
+              </div>
+              <button class="btn-adw" onclick="simClean('APT cache cleaned (184 MB freed)')">Clean</button>
+            </div>
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Vacuum Systemd Journal Logs</div>
+                <div class="pref-subtitle">Limits archived journal logs to maximum 100MB</div>
+              </div>
+              <button class="btn-adw" onclick="simClean('Journalctl logs vacuumed')">Vacuum</button>
+            </div>
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">User Thumbnail Cache</div>
+                <div class="pref-subtitle">Purges cached file thumbnails from ~/.cache/thumbnails</div>
+              </div>
+              <button class="btn-adw" onclick="simClean('Thumbnails purged (52 MB freed)')">Purge</button>
+            </div>
+          </div>
+          <div class="adw-log" id="cleaner-console">$ cleaner service ready.</div>
         </div>
-        <div class="action-list">
-          <div class="action-row">
-            <div class="info">
-              <h4>/home/user/Downloads</h4>
-              <p>1,240 items • Last modified 2 hours ago</p>
-            </div>
-            <span class="value" style="font-size: 1rem; color: #f87171;">18.4 GB</span>
-          </div>
-          <div class="action-row">
-            <div class="info">
-              <h4>/var/log</h4>
-              <p>Archived system logs and rotation history</p>
-            </div>
-            <span class="value" style="font-size: 1rem; color: #fbbf24;">4.1 GB</span>
-          </div>
-          <div class="action-row">
-            <div class="info">
-              <h4>/home/user/.local/share/containers</h4>
-              <p>Podman & Docker overlay images</p>
-            </div>
-            <span class="value" style="font-size: 1rem; color: #38bdf8;">12.8 GB</span>
-          </div>
-        </div>
-      </div>
 
-      <!-- Panel 4: Clipboard -->
-      <div id="clipboard" class="view-panel">
-        <div class="view-header">
-          <h3>Clipboard History (Encrypted SQLite)</h3>
-          <p>Local SQLite database storage with instant search and restore.</p>
-        </div>
-        <div style="display: flex; gap: 8px; margin-bottom: 1.5rem;">
-          <input type="text" id="clip-input" placeholder="Enter text snippet..." style="flex:1; background: #090d16; border: 1px solid var(--border-color); color: #fff; padding: 10px 14px; border-radius: var(--radius-sm);">
-          <button class="btn-primary" onclick="addMockClipboard()">Add Snippet</button>
-        </div>
-        <div class="action-list" id="clipboard-list">
-          <div class="action-row">
-            <div class="info">
-              <h4>git commit -m "Organize repo and release preview"</h4>
-              <p>Stored in local SQLite database • 10 minutes ago</p>
-            </div>
-            <button class="btn-secondary" onclick="this.parentElement.remove()">Delete</button>
+        <!-- 5. Storage Analyzer View -->
+        <div id="pane-storage" class="tab-pane">
+          <div class="pane-heading">
+            <h2>Storage Analyzer</h2>
+            <p>Disk partition allocations and largest directory trees.</p>
           </div>
-          <div class="action-row">
-            <div class="info">
-              <h4>ssh admin@192.168.1.50 -p 2202</h4>
-              <p>Stored in local SQLite database • 1 hour ago</p>
+          <div class="pref-group">
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">/ (Root Partition - ext4)</div>
+                <div class="pref-subtitle">Used: 42 GB • Available: 180 GB</div>
+              </div>
+              <span style="font-weight: 600; color: #57e389;">Healthy</span>
             </div>
-            <button class="btn-secondary" onclick="this.parentElement.remove()">Delete</button>
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">/home/taher/Downloads</div>
+                <div class="pref-subtitle">Estimated 1,420 files</div>
+              </div>
+              <span style="font-weight: 700; color: #f66151;">16.8 GB</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Panel 5: Backup -->
-      <div id="backup" class="view-panel">
-        <div class="view-header">
-          <h3>Local Backup Vault</h3>
-          <p>Automated tar.gz archives verified with SHA-256 integrity logs.</p>
-        </div>
-        <div class="action-list">
-          <div class="action-row">
-            <div class="info">
-              <h4>Workspace-Backup-2026-11-28.tar.gz</h4>
-              <p>Size: 142 MB • Integrity: SHA256 verified in backups.db</p>
-            </div>
-            <button class="btn-secondary">Download</button>
+        <!-- 6. Clipboard Service View -->
+        <div id="pane-clipboard" class="tab-pane">
+          <div class="pane-heading">
+            <h2>Clipboard Service</h2>
+            <p>SQLite persistent history (clipboard.db) with instant search.</p>
           </div>
-          <div class="action-row">
-            <div class="info">
-              <h4>Configs-Backup-2026-11-20.tar.gz</h4>
-              <p>Size: 12 MB • Integrity: SHA256 verified in backups.db</p>
+          <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+            <input type="text" id="new-clip" placeholder="Add text to SQLite clipboard..." style="flex: 1; background: #1c1c1c; border: 1px solid var(--border-light); color: white; padding: 10px 14px; border-radius: 8px;">
+            <button class="btn-adw" onclick="addClip()">Save</button>
+          </div>
+          <div class="pref-group" id="clip-container">
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">git status -s</div>
+                <div class="pref-subtitle">Saved in local SQLite database</div>
+              </div>
+              <button class="btn-destructive" onclick="this.closest('.pref-row').remove()">Delete</button>
             </div>
-            <button class="btn-secondary">Download</button>
           </div>
         </div>
-      </div>
 
-    </section>
-  </main>
+        <!-- 7. Backup Manager View -->
+        <div id="pane-backup" class="tab-pane">
+          <div class="pane-heading">
+            <h2>Backup Manager</h2>
+            <p>Encrypted/hashed archives registered inside backups.db.</p>
+          </div>
+          <div class="pref-group">
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Workstation_Backup_Nov2026.tar.gz</div>
+                <div class="pref-subtitle">SHA256 verified • Size: 240 MB</div>
+              </div>
+              <button class="btn-adw">Restore</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. App Launcher View -->
+        <div id="pane-launcher" class="tab-pane">
+          <div class="pane-heading">
+            <h2>App Launcher</h2>
+            <p>Quick index of registered desktop applications.</p>
+          </div>
+          <div class="pref-group">
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Terminal</div>
+                <div class="pref-subtitle">org.gnome.Terminal.desktop</div>
+              </div>
+              <button class="btn-adw" onclick="alert('Launched Terminal')">Launch</button>
+            </div>
+            <div class="pref-row">
+              <div>
+                <div class="pref-title">Files</div>
+                <div class="pref-subtitle">org.gnome.Nautilus.desktop</div>
+              </div>
+              <button class="btn-adw" onclick="alert('Launched Files')">Launch</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
 
   <footer>
-    Apex Linux Control Center • Open Source • Built for modern Linux distributions
+    Taher Linux Control Center • Designed for Zorin OS & GNOME Desktop Workstations
   </footer>
 
-  <script src="app.js"></script>
+  <script>
+    function showPane(paneId, btn) {
+      document.querySelectorAll('.nav-row').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('pane-' + paneId).classList.add('active');
+    }
+
+    function copyCmd() {
+      const text = document.getElementById('cmd-text').innerText;
+      navigator.clipboard.writeText(text);
+      alert('Copied install command!');
+    }
+
+    function simClean(msg) {
+      const log = document.getElementById('cleaner-console');
+      const time = new Date().toLocaleTimeString();
+      log.innerHTML += `<br>[${time}] ${msg}`;
+    }
+
+    function addClip() {
+      const input = document.getElementById('new-clip');
+      if (!input.value.trim()) return;
+      const container = document.getElementById('clip-container');
+      const row = document.createElement('div');
+      row.className = 'pref-row';
+      row.innerHTML = `
+        <div>
+          <div class="pref-title">${input.value}</div>
+          <div class="pref-subtitle">Saved in local SQLite database</div>
+        </div>
+        <button class="btn-destructive" onclick="this.closest('.pref-row').remove()">Delete</button>
+      `;
+      container.prepend(row);
+      input.value = '';
+    }
+
+    // Live fluctuate CPU/RAM stats to look authentic
+    setInterval(() => {
+      const cpu = Math.floor(18 + Math.random() * 15);
+      const cpuNum = document.getElementById('cpu-num');
+      const cpuFill = document.getElementById('cpu-fill');
+      if (cpuNum && cpuFill) {
+        cpuNum.innerText = cpu + '%';
+        cpuFill.style.width = cpu + '%';
+      }
+    }, 2500);
+  </script>
 </body>
 </html>
